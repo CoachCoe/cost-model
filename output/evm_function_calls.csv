@@ -1,0 +1,22 @@
+contract,function,description,category,estimated_gas,cost_dot,usd_1.50,usd_3.00,usd_5.00,usd_8.00,usd_live
+P2PMarket,createOffer,"Create a new P2P offer listing",listing,120000,0.0000120000,0.000018,0.000036,0.000060,0.000096,0.000018
+P2PMarket,getOffer,"Get offer details (view)",read,25000,0.0000025000,0.000004,0.000008,0.000013,0.000020,0.000004
+P2PMarket,getAllOffers,"Get all offers (view, ~10 offers)",read,50000,0.0000050000,0.000008,0.000015,0.000025,0.000040,0.000008
+P2PMarket,getUserOffers,"Get user offer IDs (view)",read,30000,0.0000030000,0.000005,0.000009,0.000015,0.000024,0.000005
+Marketplace,registerShop,"Register as a seller",onboarding,80000,0.0000080000,0.000012,0.000024,0.000040,0.000064,0.000012
+Marketplace,batchManageItems (1 item),"List single item",listing,150000,0.0000150000,0.000023,0.000045,0.000075,0.000120,0.000023
+Marketplace,batchManageItems (5 items),"List 5 items in batch",listing,500000,0.0000500000,0.000075,0.000150,0.000250,0.000400,0.000076
+Marketplace,batchManageItems (20 items),"List 20 items (max batch)",listing,1800000,0.0001800000,0.000270,0.000540,0.000900,0.001440,0.000272
+Marketplace,purchaseItems (1 item),"Buy single digital item",purchase,180000,0.0000180000,0.000027,0.000054,0.000090,0.000144,0.000027
+Marketplace,purchaseItems (3 items),"Buy 3 items from same seller",purchase,350000,0.0000350000,0.000052,0.000105,0.000175,0.000280,0.000053
+Marketplace,confirmDelivery,"Buyer confirms receipt",settlement,65000,0.0000065000,0.000010,0.000019,0.000032,0.000052,0.000010
+Marketplace,raiseDispute,"Initiate dispute with stake",dispute,150000,0.0000150000,0.000023,0.000045,0.000075,0.000120,0.000023
+Marketplace,claimDisputeResolution,"Claim funds after dispute verdict",settlement,120000,0.0000120000,0.000018,0.000036,0.000060,0.000096,0.000018
+Marketplace,getItem,"Get item details (view)",read,25000,0.0000025000,0.000004,0.000008,0.000013,0.000020,0.000004
+Marketplace,getActiveItems (10),"Get 10 active items (view)",read,60000,0.0000060000,0.000009,0.000018,0.000030,0.000048,0.000009
+Marketplace,getPurchase,"Get purchase details (view)",read,30000,0.0000030000,0.000005,0.000009,0.000015,0.000024,0.000005
+MockMobRule,createDispute,"Create dispute case (called by Marketplace)",dispute,100000,0.0000100000,0.000015,0.000030,0.000050,0.000080,0.000015
+MockMobRule,addCounterEvidence,"Submit counter-evidence",dispute,60000,0.0000060000,0.000009,0.000018,0.000030,0.000048,0.000009
+MockMobRule,resolveCase,"Admin resolves dispute",dispute,50000,0.0000050000,0.000008,0.000015,0.000025,0.000040,0.000008
+MockMobRule,getVerdict,"Check dispute verdict (view)",read,23000,0.0000023000,0.000003,0.000007,0.000012,0.000018,0.000003
+MockMobRule,getCase,"Get case details (view)",read,28000,0.0000028000,0.000004,0.000008,0.000014,0.000022,0.000004

@@ -1,0 +1,149 @@
+# Cost Model: mark3t
+
+Generated: 2026-03-09T23:19:10.577Z
+Repository: /Users/shawncoe/Documents/dev/mark3t
+
+## Detected Usage
+
+| Category | Pattern | Count |
+|----------|---------|-------|
+| Smart Contract | Marketplace.sol | 1 |
+| State Variables | mappings, structs | 172 |
+| Functions | initialize, _normalizeCategory, _trackCategory... | 50 |
+| Events | ItemCreated, ItemUpdated, ItemDeactivated, ItemSupplyUpdated, ItemsPurchased, FundsReleased, DisputeRaised, DisputeEvidenceAdded, DisputeStaked, FaultAccepted, MarkedAsShipped, TrackingInfoSet, DeliveryConfirmed, PaymentAssetAdded, PaymentAssetRemoved, MockMobRuleUpdated, MatchMakerRegistered, MatchMakerFeeUpdated, MatchMakerFeesReleased, MatchMakerFeesClaimed, ShopRegistered, ShopUpdated, ShopDataUpdated, ShopRated | 24 |
+| Smart Contract | MockMobRule.sol | 1 |
+| State Variables | mappings, structs | 23 |
+| Functions | createDispute, addCounterEvidence, acceptFault... | 10 |
+| Events | CaseCreated, CounterEvidenceAdded, CaseResolved | 3 |
+| Smart Contract | IMockMobRule.sol | 1 |
+| State Variables | mappings, structs | 14 |
+| Functions | createDispute, addCounterEvidence, acceptFault... | 8 |
+| Events | none | 0 |
+| Substrate Calls | api.tx.TransactionStorage.*, api.tx.Sudo.* | 4 |
+
+
+## Usage Assumptions
+
+| Parameter | Value |
+|-----------|-------|
+| Daily Transactions | 1,000 |
+| Monthly Transactions | 30,000 |
+| Write Ratio | 20% |
+| Storage Entries | 500 |
+| XCM Transfers/Day | 0 |
+| DOT Price | $5 |
+
+## Monthly Transaction Costs (at $5 DOT)
+
+| Operation | Volume/mo | Cost/op (DOT) | Monthly (DOT) | Monthly (USD) |
+|-----------|-----------|---------------|---------------|---------------|
+| Contract writes | 6,000 | 0.000029 | 0.1719 | $0.86 |
+| Contract reads | 24,000 | 0.000000 | 0.0000 | $0.00 |
+| Bulletin storage | 500 | 0.006000 | 3.0000 | $15.00 |
+| **Total** | | | **3.1719** | **$15.86** |
+
+## Working Capital (Storage Deposits)
+
+Storage deposits are **locked** DOT required to hold contract state on-chain. These are refunded when storage is freed.
+
+| Storage | Entries | Est. Deposit/Entry | Total Locked (DOT) | Value (USD) |
+|---------|---------|--------------------|--------------------|-------------|
+| Contract state | 500 | ~0.0100 DOT | 5.01 | $25.06 |
+
+**Total Working Capital Required:** 5.01 DOT ($25.06)
+
+## Contract Details
+
+
+### Marketplace.sol
+
+- **Path:** `/Users/shawncoe/Documents/dev/mark3t/packages/contracts/contracts/Marketplace.sol`
+- **State Variables:** 172 (0 mappings)
+- **Functions:** 50
+- **Events:** 24
+- **Structs:** 7
+
+| Function | Visibility | Mutability |
+|----------|------------|------------|
+| initialize | public | nonpayable |
+| _normalizeCategory | private | pure |
+| _trackCategory | private | nonpayable |
+| createItem | external | nonpayable |
+| updateItem | external | nonpayable |
+| updateItemSupply | external | nonpayable |
+| deactivateItem | external | nonpayable |
+| purchaseItems | external | payable |
+| _calculateMatchmakerFee | private | view |
+| _processPurchaseGroup | private | nonpayable |
+
+*...and 40 more functions*
+
+
+### MockMobRule.sol
+
+- **Path:** `/Users/shawncoe/Documents/dev/mark3t/packages/contracts/contracts/MockMobRule.sol`
+- **State Variables:** 23 (0 mappings)
+- **Functions:** 10
+- **Events:** 3
+- **Structs:** 1
+
+| Function | Visibility | Mutability |
+|----------|------------|------------|
+| createDispute | external | nonpayable |
+| addCounterEvidence | external | nonpayable |
+| acceptFault | external | nonpayable |
+| resolveCase | external | nonpayable |
+| getVerdict | external | view |
+| getCase | external | view |
+| getCaseIdByPurchase | external | view |
+| getTotalCases | external | view |
+| withdrawNative | external | nonpayable |
+| withdrawERC20 | external | nonpayable |
+
+
+
+### IMockMobRule.sol
+
+- **Path:** `/Users/shawncoe/Documents/dev/mark3t/packages/contracts/contracts/interfaces/IMockMobRule.sol`
+- **State Variables:** 14 (0 mappings)
+- **Functions:** 8
+- **Events:** 0
+- **Structs:** 1
+
+| Function | Visibility | Mutability |
+|----------|------------|------------|
+| createDispute | external | nonpayable |
+| addCounterEvidence | external | nonpayable |
+| acceptFault | external | nonpayable |
+| resolveCase | external | nonpayable |
+| getVerdict | external | view |
+| getCase | external | view |
+| getCaseIdByPurchase | external | view |
+| getTotalCases | external | view |
+
+
+
+## Substrate Usage
+
+| Pallet | Method | File | Line |
+|--------|--------|------|------|
+| TransactionStorage | store | bulletin.ts | 92 |
+| Sudo | sudo | bulletin.ts | 104 |
+| TransactionStorage | store | bulletin.ts | 185 |
+| Sudo | sudo | bulletin.ts | 191 |
+
+
+## XCM Usage
+
+*No XCM patterns detected*
+
+---
+
+## Notes
+
+- **Transaction fees** are variable based on network congestion
+- **Storage deposits** are refundable when storage is freed
+- EVM gas estimates use benchmark data from Asset Hub testnet
+- Substrate fees queried from Paseo testnet
+
+*Generated by Cost Model Analyzer*

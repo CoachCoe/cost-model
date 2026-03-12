@@ -1,0 +1,19 @@
+{
+  "name": "polkadot-fee-benchmark",
+  "version": "1.0.0",
+  "description": "Benchmark fees on Paseo testnet chains",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "analyze": "tsx src/analyzer.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@polkadot/api": "^14.0.1",
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
